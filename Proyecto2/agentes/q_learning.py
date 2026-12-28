@@ -11,8 +11,8 @@ from entorno import DIMENSIONES_ESTADO_ACCION, Estado, discretizar_estado
 from entorno.configuracion import RIEGOS
 
 
-class AgenteQLearning:
-    """Aprende de transiciones individuales y conserva su tabla entre episodios."""
+class _AgenteTabular:
+    """Estado y política epsilon-greedy compartidos por los agentes tabulares."""
 
     def __init__(
         self,
@@ -57,12 +57,15 @@ class AgenteQLearning:
         acciones_maximas = np.flatnonzero(valores == valores.max())
         return int(self._generador.choice(acciones_maximas))
 
-    def actualizar(
-        self, estado: Estado, accion: int, recompensa: float, siguiente_estado: Estado | None
-    ) -> None:
-        """Actualiza una entrada Q; un sucesor terminal o None no aporta valor futuro."""
+    @staticmethod
+    def _validar_accion(accion: int | None) -> None:
         if type(accion) is not int or not 0 <= accion < len(RIEGOS):
             raise ValueError("La acción debe ser un entero del 0 al 3.")
+
+    def _indice_actual(
+        self, estado: Estado, accion: int, recompensa: float
+    ) -> tuple[int, int, int, int, int]:
+        self._validar_accion(accion)
         if (
             isinstance(recompensa, bool)
             or not isinstance(recompensa, Real)
@@ -70,16 +73,29 @@ class AgenteQLearning:
         ):
             raise ValueError("La recompensa debe ser un número finito.")
 
-        indice = (*discretizar_estado(estado), accion)
-        objetivo = recompensa
-        if siguiente_estado is not None and not (
-            siguiente_estado.terminado or siguiente_estado.salud == 0
-        ):
-            valores_siguientes = self.tabla_q[discretizar_estado(siguiente_estado)]
-            objetivo += self.gamma * float(valores_siguientes.max())
+        return (*discretizar_estado(estado), accion)
+
+    def _actualizar_valor(self, indice: tuple[int, int, int, int, int], objetivo: float) -> None:
         valor_actual = self.tabla_q[indice]
         self.tabla_q[indice] = valor_actual + self.alpha * (objetivo - valor_actual)
 
     def finalizar_episodio(self) -> None:
         """Reduce epsilon después de un episodio de entrenamiento."""
         self.epsilon = max(self.epsilon_minimo, self.epsilon * self.decaimiento)
+
+
+class AgenteQLearning(_AgenteTabular):
+    """Actualiza Q utilizando el máximo valor del estado siguiente."""
+
+    def actualizar(
+        self, estado: Estado, accion: int, recompensa: float, siguiente_estado: Estado | None
+    ) -> None:
+        """Actualiza una entrada Q; un sucesor terminal o None no aporta valor futuro."""
+        indice = self._indice_actual(estado, accion, recompensa)
+        objetivo = recompensa
+        if siguiente_estado is not None and not (
+            siguiente_estado.terminado or siguiente_estado.salud == 0
+        ):
+            valores_siguientes = self.tabla_q[discretizar_estado(siguiente_estado)]
+            objetivo += self.gamma * float(valores_siguientes.max())
+        self._actualizar_valor(indice, objetivo)

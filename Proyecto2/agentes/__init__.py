@@ -2,6 +2,7 @@
 
 from .baselines import Agente, AgenteAleatorio, AgenteRiegoFijo, AgenteRiegoPorUmbral
 from .q_learning import AgenteQLearning
+from .sarsa import AgenteSARSA
 
 __all__ = [
     "Agente",
@@ -9,4 +10,5 @@ __all__ = [
     "AgenteQLearning",
     "AgenteRiegoFijo",
     "AgenteRiegoPorUmbral",
+    "AgenteSARSA",
 ]
