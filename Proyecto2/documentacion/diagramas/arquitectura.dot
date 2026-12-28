@@ -1,0 +1,16 @@
+digraph Arquitectura {
+    graph [rankdir=TB, splines=ortho, bgcolor="white", pad=0.16, nodesep=0.4, ranksep=0.52, dpi=220];
+    node [shape=box, style="rounded,filled", fillcolor="#EEF4EF", color="#789286", fontname="Arial", fontsize=14, margin="0.16,0.12"];
+    edge [color="#386451", arrowsize=0.75];
+    interfaz [label="app.py + interfaz/\nStreamlit · cuatro vistas"];
+    core [label="entorno/\nSimulador, estados y trazabilidad"];
+    agentes [label="agentes/\nBaselines, Q-Learning y SARSA"];
+    experimentos [label="experimentos/\nEntrenamiento, validación y prueba final"];
+    servicios [label="servicios/\nPersistencia y reportes"];
+    datos [label="modelos/ · resultados/\nTablas Q (JSON), registros (CSV), figuras (PNG)", fillcolor="#F6F1E6"];
+    {rank=same; agentes; experimentos; servicios;}
+    interfaz -> {agentes experimentos servicios};
+    experimentos -> {agentes core servicios};
+    agentes -> core;
+    servicios -> datos;
+}
