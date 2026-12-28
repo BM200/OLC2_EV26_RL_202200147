@@ -1,0 +1,14 @@
+digraph Entorno {
+    graph [rankdir=TB, splines=ortho, bgcolor="white", pad=0.14, nodesep=0.6, ranksep=0.34, dpi=220];
+    node [shape=box, style="rounded,filled", fillcolor="#EEF4EF", color="#789286", fontname="Arial", fontsize=14, margin="0.15,0.09"];
+    edge [color="#386451", arrowsize=0.75];
+    inicio [label="Reiniciar con semilla climática"];
+    observar [label="Observar estado y clima del día"];
+    accion [label="Agente elige riego\n0, 5, 10 o 15 mm"];
+    paso [label="Simulador.paso(acción)\nHumedad → salud → crecimiento → recompensa"];
+    terminal [shape=diamond, label="¿Salud = 0 o día 90?", fillcolor="#F6F1E6"];
+    cierre [label="Sí: registrar resultado terminal\ny no volver a solicitar acción"];
+    avanzar [label="No: observar el día siguiente\ny repetir el ciclo"];
+    inicio -> observar -> accion -> paso -> terminal;
+    terminal -> {cierre avanzar};
+}

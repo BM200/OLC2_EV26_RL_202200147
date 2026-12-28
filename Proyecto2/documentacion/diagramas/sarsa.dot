@@ -1,0 +1,16 @@
+digraph SARSA {
+    graph [rankdir=TB, splines=ortho, bgcolor="white", pad=0.14, nodesep=0.6, ranksep=0.37, dpi=220];
+    node [shape=box, style="rounded,filled", fillcolor="#EEF4EF", color="#789286", fontname="Arial", fontsize=14, margin="0.15,0.09"];
+    edge [color="#386451", arrowsize=0.75];
+    elegir [label="Elegir a inicial con política ε-greedy"];
+    paso [label="Ejecutar a → recompensa r, estado s′ y fin"];
+    fin [shape=diamond, label="¿Terminal?", fillcolor="#F6F1E6"];
+    inmediato [label="Sí: objetivo = r\nsin elegir otra acción"];
+    futuro [label="No: elegir a′ con ε-greedy\nobjetivo = r + γ Q(s′, a′)"];
+    actualizar [label="Actualizar Q(s, a) con el objetivo"];
+    siguiente [label="No terminal: volver a ejecutar con a′\nTerminal: reducir ε una vez y cerrar episodio"];
+    elegir -> paso -> fin;
+    fin -> {inmediato futuro};
+    {inmediato futuro} -> actualizar;
+    actualizar -> siguiente;
+}
