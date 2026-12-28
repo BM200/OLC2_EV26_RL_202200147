@@ -1,0 +1,6 @@
+agente,temporadas,recompensa_promedio,crecimiento_promedio,salud_promedio,agua_promedio,supervivencia_porcentaje,dias_optimos_promedio,dias_ejecutados_promedio
+Q-Learning C2,100,478.217,173.694,99.88,371.5,100,83.87,90
+SARSA C2,100,467.154,170.828,99.81,371.45,100,81.46,90
+Riego fijo,100,-18.469999999999995,72.64800000000004,19.28,319.95,28.000000000000004,27.16,63.99
+Riego por umbral,100,378.3,143.32,100,361.9,100,53.32,90
+Aleatorio,100,-185.47,22.826,0,249.45,0,7.6,32.36

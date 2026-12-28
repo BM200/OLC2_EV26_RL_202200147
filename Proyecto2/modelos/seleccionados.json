@@ -1,0 +1,12 @@
+{
+  "q_learning": {
+    "identificador": "C2",
+    "modelo": "modelos/q_learning_C2.json",
+    "recompensa_promedio": 480.729
+  },
+  "sarsa": {
+    "identificador": "C2",
+    "modelo": "modelos/sarsa_C2.json",
+    "recompensa_promedio": 469.735
+  }
+}
