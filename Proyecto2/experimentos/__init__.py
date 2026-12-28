@@ -1,4 +1,4 @@
-"""Entrenamiento reproducible de AgroMind."""
+"""Entrenamiento y validación reproducibles de AgroMind."""
 
 from .entrenamiento import (
     ConfiguracionEntrenamiento,
@@ -8,6 +8,7 @@ from .entrenamiento import (
     entrenar,
     exportar_registros_csv,
 )
+from .evaluacion import validar_configuracion
 
 __all__ = [
     "ConfiguracionEntrenamiento",
@@ -16,4 +17,5 @@ __all__ = [
     "ResultadoEntrenamiento",
     "entrenar",
     "exportar_registros_csv",
+    "validar_configuracion",
 ]
