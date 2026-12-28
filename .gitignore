@@ -1,0 +1,29 @@
+# Entornos virtuales
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Pruebas
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Configuraciones locales
+.env
+.streamlit/secrets.toml
+
+# Editores
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db|
